@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f1115">
+<title>Hulhup Admin</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#14161a;--sub:#6b7280;--line:#e5e7eb;--brand:#2d7bff;--danger:#ef4444;--ok:#16a34a;--soft:#eef0f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#f2f4f7;--sub:#9aa3b2;--line:#262a33;--soft:#20242c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+.top{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900}
+.top h1{font-size:17px;margin:0;flex:1}
+.top small{color:var(--sub);font-size:12.5px}
+nav{max-width:760px;margin:10px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--soft);padding:4px;border-radius:14px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;background:none;padding:9px 14px;border-radius:11px;font-weight:700;font-size:13px;color:var(--sub);cursor:pointer}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+h2{font-size:16px;margin:18px 2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.muted{color:var(--sub);font-size:13px}
+.txt{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--brand)}
+textarea{resize:vertical;min-height:84px}
+label{display:block;font-size:12.5px;color:var(--sub);margin:10px 2px 4px;font-weight:600}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;background:var(--brand);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.bad{background:var(--danger)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800;background:var(--soft);color:var(--sub)}
+.pill.bad{background:rgba(239,68,68,.14);color:var(--danger)}
+.pill.ok{background:rgba(22,163,74,.14);color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.login .card{width:100%;max-width:380px;padding:22px}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;font-size:13.5px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.show{opacity:1}#toast.bad{background:var(--danger);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:grid;place-items:end center}
+@media (min-width:600px){.modal{place-items:center}}
+.modal>div{background:var(--card);width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:600px){.modal>div{border-radius:22px}}
+.modal h3{margin:0 0 6px;font-size:17px}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:s .8s linear infinite;margin:26px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const API = 'https://hulhup-api.vercel.app';
+const ADMIN_USER = 'hulhup';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+let token = store.get('hh_admin_token'), me = null, tab = 'ringkas';
+
+const ERR = { invalid_credentials: 'Username atau kata sandi salah', forbidden: 'Bukan akun admin', unauthorized: 'Sesi habis, masuk lagi', not_found: 'Tidak ditemukan', bad_request: 'Isian belum benar', rate_limited: 'Terlalu sering, tunggu sebentar', pin_public_only: 'Hanya post publik yang bisa disematkan', ddouq_locked: 'Tidak punya izin ddouq' };
+async function req(method, path, body, raw) {
+  const h = {}; if (token) h.Authorization = 'Bearer ' + token;
+  if (body !== undefined && !raw) h['Content-Type'] = 'application/json';
+  let r; try { r = await fetch(API + path, { method, headers: h, body: raw ? body : body === undefined ? undefined : JSON.stringify(body) }); } catch { throw new Error('Tidak bisa terhubung ke server'); }
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) { if (r.status === 401 && token) { logout(true); } throw new Error(ERR[j.error] || j.error || 'Gagal (' + r.status + ')'); }
+  return j;
+}
+function toast(t, bad) { const e = $('#toast'); e.textContent = t; e.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => (e.className = ''), 2600); }
+const fail = (e) => toast(e.message || String(e), true);
+function ask({ title, text, ph, ok = 'OK', bad = false, lines = 3, withInput = true }) {
+  return new Promise((res) => {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div><h3>${esc(title)}</h3>${text ? `<div class="muted" style="margin-bottom:8px">${esc(text)}</div>` : ''}${withInput ? `<textarea rows="${lines}" placeholder="${esc(ph || '')}" maxlength="300"></textarea>` : ''}<div class="row" style="margin-top:14px"><button class="btn ghost sp" data-x="0">Batal</button><button class="btn sp ${bad ? 'bad' : ''}" data-x="1">${esc(ok)}</button></div></div>`;
+    document.body.appendChild(m); const ta = $('textarea', m); ta && ta.focus();
+    m.onclick = (ev) => { const x = ev.target.dataset.x; if (ev.target === m || x === '0') { m.remove(); res(null); } else if (x === '1') { const v = ta ? ta.value.trim() : true; if (ta && !v) { ta.focus(); return; } m.remove(); res(v); } };
+  });
+}
+const ago = (ms) => { const d = ms - Date.now(); if (d <= 0) return 'selesai'; const m = Math.round(d / 60000); return m < 60 ? m + ' menit' : m < 2880 ? Math.round(m / 60) + ' jam' : Math.round(m / 1440) + ' hari'; };
+
+/* ---------- masuk / keluar ---------- */
+function logout(expired) { token = null; me = null; store.set('hh_admin_token', null); renderLogin(expired ? 'Sesi habis, masuk lagi.' : ''); }
+function renderLogin(msg = '') {
+  $('#app').innerHTML = `<div class="login"><div class="card"><div class="row" style="margin-bottom:14px"><div class="logo">H</div><div><b style="font-size:18px">Hulhup Admin</b><div class="muted">Khusus akun @${ADMIN_USER}</div></div></div>
+  <form id="lf"><label>Username</label><input type="text" id="u" autocomplete="username" autocapitalize="none" value="${ADMIN_USER}"><label>Kata sandi</label><input type="password" id="p" autocomplete="current-password">
+  <div class="err" id="le">${esc(msg)}</div><button class="btn" style="width:100%;margin-top:10px" id="lb">Masuk</button></form></div></div>`;
+  $('#lf').onsubmit = async (e) => {
+    e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), p = $('#p').value; if (!u || !p) return;
+    if (u !== ADMIN_USER) { $('#le').textContent = 'Hanya akun @' + ADMIN_USER + ' yang boleh masuk.'; return; }
+    $('#lb').disabled = true; $('#le').textContent = '';
+    try { const j = await req('POST', '/login', { username: u, password: p }); token = j.token; store.set('hh_admin_token', token); await boot(); }
+    catch (er) { token = null; $('#le').textContent = er.message; $('#lb').disabled = false; }
+  };
+}
+async function boot() {
+  if (!token) return renderLogin();
+  try { const j = await req('GET', '/me'); me = j.user; } catch (e) { return renderLogin(token ? '' : e.message); }
+  if (!me || me.username !== ADMIN_USER) { logout(); return renderLogin('Akun ini bukan admin.'); }
+  renderShell();
+}
+
+/* ---------- kerangka ---------- */
+const TABS = [['ringkas', 'Ringkasan'], ['laporan', 'Laporan'], ['konten', 'Cari konten'], ['pengguna', 'Pengguna'], ['ddouq', 'Izin ddouq'], ['sematan', 'Sematan'], ['notif', 'Notifikasi']];
+function renderShell() {
+  $('#app').innerHTML = `<header><div class="top"><div class="logo">H</div><h1>Hulhup Admin</h1><small>@${esc(me.username)}</small><button class="btn ghost sm" id="out">Keluar</button></div><nav id="nav">${TABS.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</nav></header><div class="wrap" id="main"></div>`;
+  $('#out').onclick = async () => { if (await ask({ title: 'Keluar?', ok: 'Keluar', withInput: false })) logout(); };
+  $('#nav').onclick = (e) => { const t = e.target.dataset.t; if (!t) return; tab = t; document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t)); show(); };
+  show();
+}
+const VIEWS = { ringkas: vRingkas, laporan: vLaporan, konten: vKonten, pengguna: vPengguna, ddouq: vDdouq, sematan: vSematan, notif: vNotif };
+async function show() { const m = $('#main'); m.innerHTML = '<div class="spin"></div>'; const mine = tab; try { const html = await VIEWS[tab](m); if (mine === tab && html !== undefined) m.innerHTML = html; } catch (e) { m.innerHTML = `<div class="card muted">${esc(e.message)}</div>`; } }
+const debounce = (f, ms = 300) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+
+/* ---------- takedown ---------- */
+async function takedown(body) {
+  const reason = await ask({ title: 'Take down', text: 'Alasan ini dikirim ke pemilik lewat notifikasi.', ph: 'Alasan take down…', ok: 'Take down', bad: true });
+  if (!reason) return false;
+  try { await req('POST', '/admin/takedown', { ...body, reason }); toast('Sudah di-take down'); return true; } catch (e) { fail(e); return false; }
+}
+
+/* ---------- ringkasan ---------- */
+async function vRingkas() {
+  const d = await req('GET', '/admin/overview'); const b = d.badges || {};
+  return `<h2>Ringkasan</h2><div class="grid"><div class="stat"><span class="muted">Pengguna aktif</span><b>${d.users ?? 0}</b></div><div class="stat"><span class="muted">Total post</span><b>${d.posts ?? 0}</b></div><div class="stat"><span class="muted">Centang ungu</span><b>${b.purple ?? 0}</b></div><div class="stat"><span class="muted">Pemegang izin ddouq</span><b>${d.ai_holders ?? 0}</b></div></div>
+  <div class="card muted">Batas ddouq standar: ${d.ai_default_limit ?? '-'} pertanyaan per ${d.ai_window_hours ?? '-'} jam.</div>`;
+}
+
+/* ---------- laporan ---------- */
+async function vLaporan(m) {
+  const all = vLaporan.all === true;
+  const d = await req('GET', '/admin/reports' + (all ? '?status=all' : '')); const rs = d.reports || [];
+  m.innerHTML = `<h2>Take down cepat</h2><div class="card"><label>Tempel link atau kode post</label><input type="text" id="ref" placeholder="https://hulhup.my.id/p/…"><div class="row" style="margin-top:10px"><button class="btn bad sp" id="tdb">Take down</button></div></div>
+  <div class="row" style="margin:18px 2px 6px"><h2 style="margin:0">Laporan ${all ? '(semua)' : 'terbuka'} · ${rs.length}</h2><span class="sp"></span><button class="chip ${all ? 'on' : ''}" id="al">Semua</button></div>
+  ${rs.length ? rs.map((r) => { const cm = Number(r.comment) || 0, post = Number(r.post) || 0, tx = (r.comment_text || r.post_text || '').trim();
+    return `<div class="card"><div class="row"><b>${cm ? 'Komentar' : post ? 'Post' : 'Akun'} @${esc(r.target)}</b><span class="sp"></span><span class="pill ${r.status === 'open' ? 'bad' : 'ok'}">${esc(r.status)}</span></div>
+    <div class="muted">dilapor oleh @${esc(r.reporter || '?')}${r.created ? ' · ' + new Date(Number(r.created)).toLocaleString('id-ID') : ''}</div>
+    ${tx ? `<div class="txt">${esc(tx)}</div>` : '<div class="muted" style="margin:6px 0">(tanpa teks)</div>'}
+    <div class="muted">Alasan: ${esc(r.reason || '-')}</div>
+    ${r.status === 'open' ? `<div class="row" style="margin-top:10px">${cm || post ? `<button class="btn bad sm" data-td='${cm ? '{"comment":' + cm + '}' : '{"audio":' + post + '}'}'>Take down</button>` : ''}<button class="btn ghost sm" data-ds="${r.id}">Abaikan</button></div>` : ''}</div>`; }).join('') : '<div class="card muted">Tidak ada laporan.</div>'}`;
+  $('#al').onclick = () => { vLaporan.all = !all; show(); };
+  $('#tdb').onclick = async () => { const ref = $('#ref').value.trim(); if (!ref) return; if (await takedown({ ref })) show(); };
+  m.onclick = async (e) => { const t = e.target; if (t.dataset.td && await takedown(JSON.parse(t.dataset.td))) show(); if (t.dataset.ds) { try { await req('POST', `/admin/reports/${t.dataset.ds}/dismiss`); show(); } catch (er) { fail(er); } } };
+}
+
+/* ---------- cari konten ---------- */
+let kKind = 'post', kQ = '';
+async function vKonten(m) {
+  m.innerHTML = `<h2>Cari konten</h2><div class="row" style="margin-bottom:8px"><button class="chip ${kKind === 'post' ? 'on' : ''}" data-k="post">Post</button><button class="chip ${kKind === 'comment' ? 'on' : ''}" data-k="comment">Komentar</button></div><input type="text" id="q" placeholder="Kata kunci atau @username" value="${esc(kQ)}"><div id="res"></div>`;
+  const load = async () => { const r = $('#res'); r.innerHTML = '<div class="spin"></div>'; try { const j = await req('GET', `/admin/content?kind=${kKind}&q=${encodeURIComponent(kQ)}`); const it = j.items || [];
+    r.innerHTML = it.length ? it.map((x) => `<div class="card"><b>@${esc(x.user)}</b> <span class="muted">#${x.id}</span><div class="txt">${esc(x.text) || '<span class="muted">(tanpa teks)</span>'}</div>${x.taken_down ? '<span class="pill">sudah di-take down</span>' : `<button class="btn bad sm" data-id="${x.id}">Take down</button>`}</div>`).join('') : '<div class="card muted">Tidak ada hasil.</div>'; } catch (e) { r.innerHTML = `<div class="card muted">${esc(e.message)}</div>`; } };
+  $('#q').oninput = debounce((e) => { kQ = e.target.value; load(); });
+  m.onclick = async (e) => { const t = e.target; if (t.dataset.k) { kKind = t.dataset.k; vKonten(m); } if (t.dataset.id && await takedown({ [kKind === 'post' ? 'audio' : 'comment']: Number(t.dataset.id) })) load(); };
+  load();
+}
+
+/* ---------- pengguna ---------- */
+let uQ = '';
+async function vPengguna(m) {
+  m.innerHTML = `<h2>Pengguna</h2><div class="muted" style="margin:0 2px 8px">Centang ungu dan blokir akun.</div><input type="text" id="q" placeholder="Cari nama atau username" value="${esc(uQ)}"><div id="res"></div>`;
+  const load = async () => { const r = $('#res'); r.innerHTML = '<div class="spin"></div>'; try { const j = await req('GET', `/admin/users?q=${encodeURIComponent(uQ)}`); const us = j.users || [];
+    r.innerHTML = us.map((u) => `<div class="card"><div class="row"><b>${esc(u.name)}</b><span class="muted">@${esc(u.username)}</span>${u.badge ? '<span class="pill ok">centang ungu</span>' : ''}${u.banned ? '<span class="pill bad">diblokir</span>' : ''}${u.role === 'admin' ? '<span class="pill">admin</span>' : ''}</div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-b="${esc(u.username)}" data-v="${u.badge ? '' : 'purple'}">${u.badge ? 'Cabut centang' : 'Beri centang ungu'}</button>${u.role === 'admin' ? '' : `<button class="btn ${u.banned ? 'ghost' : 'bad'} sm" data-ban="${esc(u.username)}" data-un="${u.banned ? 1 : 0}">${u.banned ? 'Buka blokir' : 'Blokir'}</button>`}</div></div>`).join('') || '<div class="card muted">Tidak ada.</div>'; } catch (e) { r.innerHTML = `<div class="card muted">${esc(e.message)}</div>`; } };
+  $('#q').oninput = debounce((e) => { uQ = e.target.value; load(); });
+  m.onclick = async (e) => { const t = e.target;
+    if (t.dataset.b) { try { await req('PUT', '/admin/badge', { username: t.dataset.b, badge: t.dataset.v || null }); toast('Tersimpan'); load(); } catch (er) { fail(er); } }
+    if (t.dataset.ban) { const un = t.dataset.un === '1'; let reason = ''; if (!un) { reason = await ask({ title: 'Blokir @' + t.dataset.ban, ph: 'Alasan…', ok: 'Blokir', bad: true }); if (!reason) return; }
+      try { await req('POST', '/admin/ban', { username: t.dataset.ban, unban: un, reason }); toast(un ? 'Blokir dibuka' : 'Diblokir'); load(); } catch (er) { fail(er); } } };
+  load();
+}
+
+/* ---------- izin ddouq ---------- */
+let dQ = '';
+async function vDdouq(m) {
+  const h = await req('GET', '/ddouq/admin'); const acc = h.access || [], dl = Number(h.default_limit ?? 10), win = Number(h.window_hours ?? 24);
+  const call = async (body, okm) => { try { await req('POST', '/ddouq/admin/grant', body); toast(okm); vDdouq(m); } catch (e) { fail(e); } };
+  m.innerHTML = `<h2>Izin ddouq</h2><div class="muted" style="margin:0 2px 8px">Hanya akun berizin yang bisa menandai @ddouq. Standar ${dl} pertanyaan per ${win} jam.</div>
+  <h2>Pemegang izin · ${acc.length}</h2>${acc.map((a) => { const ex = !!a.exempt, used = Number(a.used) || 0, lim = a.lim == null ? dl : Number(a.lim), pct = ex ? 100 : Math.min(100, used / (lim || 1) * 100);
+    return `<div class="card"><div class="row"><b>${esc(a.name)}</b><span class="muted">@${esc(a.username)}</span></div><div class="bar"><i style="width:${pct}%;${!ex && pct > 85 ? 'background:var(--danger)' : ''}"></i></div><div class="muted">${ex ? used + ' terpakai · tanpa batas' : used + ' / ' + lim + ' terpakai'}</div>
+    <div class="row" style="margin-top:10px"><button class="chip ${ex ? 'on' : ''}" data-u="${esc(a.username)}" data-a="unl" data-ex="${ex ? 1 : 0}" data-lim="${a.lim ?? ''}">Tanpa batas</button><button class="chip" data-u="${esc(a.username)}" data-a="lim" data-ex="${ex ? 1 : 0}" data-lim="${a.lim ?? ''}">Atur batas</button><button class="chip" style="color:var(--danger)" data-u="${esc(a.username)}" data-a="rev">Cabut</button></div></div>`; }).join('') || '<div class="card muted">Belum ada.</div>'}
+  <h2>Beri izin</h2><input type="text" id="q" placeholder="Cari nama atau username" value="${esc(dQ)}"><div id="res"></div>`;
+  const load = async () => { const r = $('#res'); try { const j = await req('GET', `/admin/users?q=${encodeURIComponent(dQ)}`); const us = (j.users || []).filter((x) => !(x.ai || x.username === 'ddouq' || x.banned || x.status !== 'active'));
+    r.innerHTML = us.map((x) => `<div class="card row"><div class="sp"><b>${esc(x.name)}</b> <span class="muted">@${esc(x.username)}</span></div><button class="btn sm" data-g="${esc(x.username)}">Beri izin</button></div>`).join('') || '<div class="card muted">Tidak ada.</div>'; } catch (e) { r.innerHTML = `<div class="card muted">${esc(e.message)}</div>`; } };
+  $('#q').oninput = debounce((e) => { dQ = e.target.value; load(); });
+  m.onclick = async (e) => { const t = e.target, u = t.dataset.u;
+    if (t.dataset.g) call({ username: t.dataset.g, exempt: false, lim: null }, 'Izin diberikan');
+    if (t.dataset.a === 'unl') call({ username: u, exempt: t.dataset.ex !== '1', lim: t.dataset.lim === '' ? null : Number(t.dataset.lim) }, 'Tersimpan');
+    if (t.dataset.a === 'rev' && await ask({ title: 'Cabut izin @' + u + '?', ok: 'Cabut', bad: true, withInput: false })) call({ username: u, revoke: true }, 'Izin dicabut');
+    if (t.dataset.a === 'lim') { const v = await ask({ title: 'Batas @' + u, text: 'Angka saja; kosongkan = batas standar.', ph: 'mis. 30', lines: 1, ok: 'Simpan' }); if (v === null) return; const n = String(v).replace(/\D/g, ''); call({ username: u, exempt: t.dataset.ex === '1', lim: n ? Math.min(10000, parseInt(n, 10)) : null }, 'Tersimpan'); } };
+  load();
+}
+
+/* ---------- sematan ---------- */
+async function vSematan(m) {
+  const d = await req('GET', '/admin/pins'); const it = d.items || [];
+  m.innerHTML = `<h2>Sematkan post di Hups</h2><div class="card"><label>Link atau kode post publik</label><input type="text" id="ref" placeholder="https://hulhup.my.id/p/…"><label>Lama</label><div class="row"><input type="number" id="n" value="1" min="1" style="flex:1"><select id="un" style="flex:1"><option value="60">jam</option><option value="1440" selected>hari</option><option value="10080">minggu</option></select></div><div style="margin-top:12px"><button class="btn" id="pin">Sematkan</button></div></div>
+  <h2>Sedang disematkan · ${it.length}</h2>${it.map((x) => `<div class="card"><div class="row"><b>@${esc(x.owner)}</b><span class="sp"></span><span class="muted">sisa ${ago(Number(x.pin_until))}</span></div><div class="txt muted">${esc(x.desc || '(audio)')}</div><button class="btn ghost sm" data-un="${x.id}">Lepas pin</button></div>`).join('') || '<div class="card muted">Belum ada.</div>'}`;
+  $('#pin').onclick = async () => { const ref = $('#ref').value.trim(), mins = Math.floor(Number($('#n').value) * Number($('#un').value)); if (!ref || !(mins > 0)) return toast('Isi link dan lama pin', true); try { await req('POST', '/admin/pin', { ref, minutes: mins }); toast('Disematkan'); show(); } catch (e) { fail(e); } };
+  m.onclick = async (e) => { const id = e.target.dataset.un; if (!id) return; try { await req('POST', '/admin/pin', { audio: Number(id), unpin: true }); toast('Pin dilepas'); show(); } catch (er) { fail(er); } };
+}
+
+/* ---------- notifikasi ---------- */
+async function vNotif(m) {
+  let hist = []; try { hist = (await req('GET', '/admin/notify')).items || []; } catch {}
+  m.innerHTML = `<h2>Kirim notifikasi</h2><div class="card"><div class="row"><button class="chip on" data-w="some" id="w1">Akun tertentu</button><button class="chip" data-w="all" id="w2">Semua akun</button></div>
+  <div id="tow"><label>Username (pisahkan koma)</label><input type="text" id="to" placeholder="budi, sari"></div>
+  <label>Teks</label><textarea id="tx" maxlength="600"></textarea><label>Tautan foto/video (satu per baris, opsional)</label><textarea id="md" maxlength="1200" rows="2"></textarea>
+  <label>Hilang otomatis setelah (hari, kosong = tetap)</label><input type="number" id="dy" min="1" max="365"><div class="row" style="margin-top:12px"><button class="btn ghost" id="up">Unggah foto (maks 4 MB)</button><input type="file" id="fi" accept="image/*,video/*" hidden><button class="btn sp" id="send">Kirim</button></div></div>
+  ${hist.length ? '<h2>Terkirim</h2>' + hist.map((h) => `<div class="card"><div class="txt">${esc(h.text || '(media)')}</div><div class="muted">${h.n} akun · ${Number(h.exp) > 0 ? 'hilang ' + new Date(Number(h.exp)).toLocaleString('id-ID') : 'tidak hilang otomatis'}</div><button class="btn bad sm" style="margin-top:8px" data-del="${esc(h.batch)}">Hapus dari semua akun</button></div>`).join('') : ''}`;
+  let all = false; const setW = (v) => { all = v; $('#w1').classList.toggle('on', !v); $('#w2').classList.toggle('on', v); $('#tow').style.display = v ? 'none' : ''; };
+  $('#w1').onclick = () => setW(false); $('#w2').onclick = () => setW(true);
+  $('#up').onclick = () => $('#fi').click();
+  $('#fi').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 4 * 1048576) return toast('Berkas terlalu besar (maks 4 MB)', true);
+    try { const j = await req('POST', '/admin/notify/media', f, true); $('#md').value = ($('#md').value.trim() + '\n' + (j.url || '')).trim(); toast('Berkas terunggah'); } catch (er) { fail(er); } };
+  $('#send').onclick = async () => { const text = $('#tx').value.trim(), media = $('#md').value.split(/[\s,]+/).filter((x) => x.startsWith('http'));
+    if (!text && !media.length) return toast('Isi teks atau media', true);
+    const body = { text, media, to: all ? 'all' : $('#to').value.split(/[ ,@]+/).filter(Boolean) }; if ($('#dy').value) body.days = parseInt($('#dy').value, 10);
+    if (!all && !body.to.length) return toast('Isi username tujuan', true);
+    if (all && !(await ask({ title: 'Kirim ke SEMUA akun?', ok: 'Kirim', withInput: false }))) return;
+    $('#send').disabled = true; try { const j = await req('POST', '/admin/notify', body); toast(`Terkirim ke ${j.sent ?? 0} akun`); show(); } catch (e) { fail(e); $('#send').disabled = false; } };
+  m.addEventListener('click', async (e) => { const b = e.target.dataset.del; if (!b) return; if (!(await ask({ title: 'Hapus dari semua akun?', ok: 'Hapus', bad: true, withInput: false }))) return; try { await req('DELETE', '/admin/notify/' + b); toast('Dihapus'); show(); } catch (er) { fail(er); } });
+}
+
+boot();
+</script>
+</body>
+</html>
